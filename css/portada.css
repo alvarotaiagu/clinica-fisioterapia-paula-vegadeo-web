@@ -1,0 +1,398 @@
+/* Portada: hero, Fisio / Podo / Pilates y «¿Dónde lo notas?» */
+
+/* =================== HERO =================== */
+.hero { position: relative; padding: clamp(16px, 3vw, 40px) 0 100px; }
+.hero__rejilla {
+  --alto: clamp(380px, calc(var(--h1) * 100 - 240px), 660px);
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  align-items: center; gap: clamp(24px, 5vw, 80px);
+}
+.hero__antetitulo { display: block; margin-bottom: 20px; font: 500 1rem/1.4 var(--f-texto); letter-spacing: .005em; color: var(--ria-medio); }
+.hero__grande { display: block; font-size: clamp(3.3rem, 1.4rem + 5.4vw, 6.6rem); line-height: 1.02; letter-spacing: -0.03em; font-weight: 400; color: var(--ria); }
+.hero__palabra { position: relative; display: inline-block; white-space: nowrap; font-style: italic; padding-bottom: .06em; }
+.hero__curva { position: absolute; left: -3%; bottom: -.1em; width: 106%; height: auto; overflow: visible; }
+.hero__curva path { fill: none; stroke: var(--azul-logo); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.hero__sub { max-width: 36ch; margin: 28px 0 36px; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); line-height: 1.55; color: var(--tinta-suave); }
+.hero__acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.hero__figura { justify-self: end; width: min(100%, calc(var(--alto) * .8)); margin: 0; }
+.hero__marco { position: relative; aspect-ratio: 4 / 5; }
+.hero__ventana { position: absolute; inset: 0; clip-path: ellipse(50% 50% at 50% 50%); background: var(--hueso-hondo); }
+.hero__ventana picture, .hero__ventana img { width: 100%; height: 100%; }
+.hero__ventana img { object-fit: cover; object-position: 58% 42%; }
+/* el anillo crece el mismo % a lo ancho y a lo alto: conserva el 4:5 y queda concéntrico con la foto */
+.hero__elipse { position: absolute; left: -2.4%; top: -2.4%; width: 104.8%; max-width: none; height: 104.8%; overflow: visible; pointer-events: none; } /* max-width:none: la regla base svg{max-width:100%} lo recortaba y lo descentraba */
+.hero__elipse path { fill: none; stroke: var(--ria); stroke-width: 1.7; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+/* el pie de foto, a la izquierda del hilo que baja del centro de la elipse */
+.hero__pie { width: 50%; margin-top: 22px; padding-right: 18px; text-align: right; font-size: .875rem; line-height: 1.4; color: var(--tinta-suave); }
+
+/* Entrada (solo CSS; sin movimiento reducido): la línea traza la elipse desde abajo,
+   la ventana se abre desde ese punto y la curva del logo subraya «moverte». */
+@keyframes trazar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes abrir-ventana { from { clip-path: ellipse(0% 0% at 53% 100%); } to { clip-path: ellipse(50% 50% at 50% 50%); } }
+.anima .hero__elipse path { animation: trazar 1.5s cubic-bezier(.65, 0, .35, 1) .15s both; }
+.anima .hero__ventana { animation: abrir-ventana 1.25s cubic-bezier(.65, 0, .35, 1) .75s both; }
+.anima .hero__curva path { animation: trazar 1s var(--curva) 1.2s both; }
+
+/* Cuerda: el hilo que sale de la elipse y se estira */
+.cuerda { position: absolute; inset: 0; pointer-events: none; }
+.cuerda__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cuerda__trazo { fill: none; stroke: var(--ria); stroke-width: 1.5; stroke-linecap: round; }
+.cuerda__agarre { position: absolute; width: 56px; pointer-events: auto; cursor: grab; touch-action: pan-y; }
+.cuerda--tirando .cuerda__agarre { cursor: grabbing; }
+html:not(.cuerda-lista) .cuerda { display: none; }
+.densidad-sobria .cuerda { display: none; }
+
+@media (max-width: 859px) {
+  .hero { padding-bottom: 96px; }
+  .hero__rejilla { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .hero__figura { justify-self: center; width: min(86%, 400px); }
+}
+
+/* =================== FISIO / PODO / PILATES =================== */
+/* arriba, hueco para que el hilo cruce de lado a lado sin tocar el titular */
+.servicios { padding-top: clamp(72px, 8vw, 112px); }
+.servicios__titulo { max-width: 20ch; margin-bottom: clamp(36px, 5vw, 64px); }
+.servicios__rejilla {
+  display: grid; gap: 20px;
+  /* Fisioterapia a todo el ancho; debajo, Podología y Pilates con la misma cabecera de imagen */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "fisio fisio" "podo pilates";
+}
+.servicio { position: relative; display: flex; flex-direction: column; border-radius: var(--radio); overflow: clip; background: var(--hueso-hondo); }
+.servicio:has(.servicio__enlace:focus-visible) { outline: 2px solid var(--ria-medio); outline-offset: 4px; }
+.servicio--fisio { grid-area: fisio; flex-direction: row; align-items: stretch; }
+.servicio--podo { grid-area: podo; background: var(--ria); color: var(--hueso); }
+.servicio--pilates { grid-area: pilates; }
+
+/* la foto va en absoluto: si no, la altura natural de la imagen estira la tarjeta (min-height:auto de flex) */
+.servicio__foto { position: relative; overflow: clip; min-height: 0; }
+.servicio__foto picture { position: absolute; inset: 0; }
+.servicio__foto picture, .servicio__foto img { width: 100%; height: 100%; }
+.servicio__foto img { object-fit: cover; transition: transform .8s var(--curva); }
+.servicio:hover .servicio__foto img { transform: scale(1.035); }
+.servicio--fisio .servicio__foto { flex: 0 0 56%; aspect-ratio: 4 / 3; }
+.servicio--fisio .servicio__foto img { object-position: 50% 62%; }
+.servicio--pilates .servicio__foto, .servicio__dibujo { aspect-ratio: 16 / 9; }
+.servicio--pilates .servicio__foto img { object-position: 50% 30%; }
+
+.servicio__cuerpo { display: flex; flex-direction: column; gap: 12px; padding: clamp(24px, 3vw, 36px); flex: 1; }
+/* el texto, centrado en su alto junto a la foto o debajo de la cabecera */
+.servicio--fisio .servicio__cuerpo { justify-content: center; padding-inline: clamp(28px, 4vw, 56px); }
+.servicio__nombre { font-size: clamp(1.9rem, 1.4rem + 1.4vw, 2.6rem); }
+.servicio__enlace { text-decoration: none; color: inherit; }
+.servicio__enlace::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.servicio__enlace:focus-visible { outline: none; }
+.servicio p { color: var(--tinta-suave); max-width: 46ch; }
+.servicio--podo p, .servicio--podo .servicio__nombre { color: var(--hueso); }
+.servicio--podo p { color: color-mix(in oklab, var(--hueso) 86%, var(--ria)); }
+.servicio__dato { order: -1; font: 500 .875rem/1.2 var(--f-texto); color: var(--verde-texto); }
+.servicio--podo .servicio__dato { color: var(--verde); }
+.servicio__numero { font-variant-numeric: lining-nums; }
+.servicio__ir { margin-top: 4px; display: inline-flex; align-items: center; gap: 12px; font-weight: 500; font-size: .95rem; color: var(--ria-medio); }
+.servicio--podo .servicio__ir { color: var(--hueso); }
+.servicio__ir::after { content: ""; width: 34px; height: 1.5px; background: currentColor; transition: width .4s var(--curva); }
+.servicio:hover .servicio__ir::after { width: 54px; }
+
+.servicio__dibujo { display: grid; place-items: center; padding: 20px; color: var(--verde); border-bottom: 1px solid color-mix(in oklab, var(--hueso) 14%, transparent); }
+.servicio__dibujo svg { width: auto; height: 100%; max-height: 210px; }
+.servicio__dibujo svg * { stroke-width: 1.3; }
+
+/* Sobria: el dibujo se cambia por el dato */
+.densidad-sobria .servicio__dibujo { display: none; }
+.densidad-sobria .servicio__dato { font: 400 1rem/1.2 var(--f-texto); color: var(--tinta-suave); }
+.densidad-sobria .servicio--podo .servicio__dato { color: var(--hueso); }
+.densidad-sobria .servicio__numero { display: block; margin-bottom: 4px; font: 400 clamp(3.4rem, 2.6rem + 2vw, 4.6rem)/1 var(--f-titulo); color: var(--ria); }
+.densidad-sobria .servicio--podo .servicio__numero { color: var(--verde); }
+
+@media (max-width: 859px) {
+  .servicios__rejilla { grid-template-columns: minmax(0, 1fr); grid-template-areas: "fisio" "podo" "pilates"; }
+  .servicio--fisio { flex-direction: column; }
+  .servicio--fisio .servicio__foto { flex: none; aspect-ratio: 4 / 3; }
+  .servicio--fisio .servicio__cuerpo { padding-inline: clamp(24px, 3vw, 36px); }
+  .servicio__dibujo { aspect-ratio: auto; padding: 28px 20px 0; justify-items: start; border-bottom: 0; }
+  .servicio__dibujo svg { width: 110px; height: auto; }
+  .servicio--pilates .servicio__foto { aspect-ratio: 16 / 10; }
+}
+
+/* =================== ¿DÓNDE LO NOTAS? =================== */
+.indice { padding-top: clamp(96px, 12vw, 168px); }
+.indice__rejilla { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.indice__intro { max-width: 40ch; margin: 18px 0 28px; color: var(--tinta-suave); }
+@media (min-width: 980px) and (min-height: 700px) {
+  .indice__mapa { position: sticky; top: calc(var(--alto-cabecera) + 24px); }
+}
+
+.mapa { display: grid; grid-template-columns: minmax(140px, 196px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.mapa__figura { position: relative; color: var(--ria); }
+.mapa__cuerpo { width: 100%; height: auto; transition: opacity .35s var(--curva); }
+.mapa__cuerpo .cuerpo__columna { opacity: .5; }
+.mapa__puntos { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mapa__puntos circle {
+  fill: color-mix(in oklab, var(--ria-medio) 14%, transparent);
+  stroke: color-mix(in oklab, var(--ria-medio) 55%, transparent); stroke-width: 1;
+  cursor: pointer; transition: fill .25s, stroke .25s, r .25s;
+}
+.mapa__puntos g:hover circle { fill: color-mix(in oklab, var(--ria-medio) 26%, transparent); stroke: var(--ria-medio); }
+.mapa__puntos g[data-zona="respiracion"], .mapa__puntos g[data-zona="nervioso"] { opacity: 0; pointer-events: none; transition: opacity .25s; }
+.mapa__puntos g.activa { opacity: 1; }
+.mapa__puntos g.activa circle { fill: color-mix(in oklab, var(--verde) 40%, transparent); stroke: var(--verde-texto); stroke-width: 1.6; }
+.mapa__vista { position: absolute; inset: 12% -8% auto; aspect-ratio: 1; color: var(--ria-medio); opacity: 0; transition: opacity .3s var(--curva); pointer-events: none; }
+.mapa__vista svg { width: 100%; height: 100%; }
+.mapa--vista .mapa__vista { opacity: 1; }
+.mapa--vista .mapa__cuerpo, .mapa--vista .mapa__puntos { opacity: .1; }
+
+.mapa__zonas { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
+.mapa__zonas button, .filtro button {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 38px; padding: 0 15px;
+  border: 1.5px solid var(--linea); border-radius: 999px; background: transparent;
+  font-size: .9rem; font-weight: 500; color: var(--tinta); cursor: pointer;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.mapa__zonas button:hover, .filtro button:hover { border-color: var(--ria-medio); }
+.mapa__zonas button[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: var(--tinta); }
+.zona__n { display: none; font-variant-numeric: tabular-nums; color: var(--tinta-suave); }
+.densidad-sobria .zona__n { display: inline; }
+.densidad-sobria .mapa__zonas button[aria-pressed="true"] .zona__n { color: var(--tinta); }
+
+.filtro { display: inline-flex; gap: 4px; padding: 4px; border: 1.5px solid var(--linea); border-radius: 999px; }
+.filtro button { border-color: transparent; }
+.filtro button[aria-pressed="true"] { background: var(--ria); border-color: var(--ria); color: var(--hueso); }
+.indice__estado { margin: 18px 0 8px; font-size: .9rem; color: var(--tinta-suave); }
+
+.tratamientos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 40px); }
+.tratamiento { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; align-items: start; padding: 22px 0; border-top: 1px solid var(--linea); }
+.tratamiento[hidden] { display: none; }
+.tratamiento__ilu { width: 52px; height: 52px; color: var(--ria-medio); }
+.tratamiento__ilu svg { width: 100%; height: 100%; }
+.tratamiento[data-tipo="podo"] .tratamiento__ilu { color: var(--verde-texto); }
+.tratamiento__nombre { font-size: 1.3rem; line-height: 1.2; margin-bottom: 6px; }
+.tratamiento__nombre a { text-decoration: none; color: var(--ria); background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .35s var(--curva); }
+.tratamiento__nombre a:hover, .tratamiento:focus-within .tratamiento__nombre a { background-size: 100% 1.5px; }
+.tratamiento p { font-size: .95rem; line-height: 1.5; color: var(--tinta-suave); }
+@keyframes entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.anima .tratamiento--entra { animation: entra .45s var(--curva) both; }
+.densidad-sobria .tratamiento { grid-template-columns: minmax(0, 1fr); }
+.densidad-sobria .tratamiento__ilu { display: none; }
+
+.indice__vacio:not([hidden]) { display: grid; justify-items: start; gap: 16px; padding: 32px 0; border-top: 1px solid var(--linea); color: var(--tinta-suave); }
+
+@media (max-width: 979px) {
+  .indice__rejilla { grid-template-columns: minmax(0, 1fr); }
+  .tratamientos { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 559px) {
+  .mapa { grid-template-columns: 124px minmax(0, 1fr); gap: 14px; }
+  .mapa__zonas button { min-height: 36px; padding: 0 12px; font-size: .875rem; }
+  .filtro { display: flex; }
+  .filtro button { flex: 1; justify-content: center; padding: 0 8px; }
+}
+
+/* =================================================================================
+   TANDA 2 · A: método, equipo, instalaciones, cartel de Pilates, confianza y cita.
+   Todo se lee sin JS. Lo que se mueve depende de .mov-portada y .metodo-scrub, que pone
+   js/portada.js solo con GSAP y sin movimiento reducido.
+   Cada sección deja aire arriba: por ahí cruza el hilo de un margen al otro.
+   ================================================================================= */
+.metodo, .equipo, .instalaciones, .cartel, .confianza, .cita { padding-top: clamp(96px, 12vw, 168px); }
+.mov-portada [data-aparece] { transition: opacity .8s var(--curva), transform .8s var(--curva); transition-delay: var(--retraso, 0s); }
+
+/* =================== MÉTODO =================== */
+.metodo__titulo { max-width: 18ch; }
+.metodo__intro { max-width: 44ch; margin-top: 18px; color: var(--tinta-suave); }
+.pasos-marco { position: relative; margin-top: clamp(44px, 5vw, 76px); }
+.pasos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); }
+/* el hilo del método: une los nudos y sigue de largo (la línea se estira con el scroll) */
+.metodo__linea {
+  position: absolute; left: 14px; right: 0; top: 9px; height: 1.5px;
+  background: var(--ria); transform-origin: 0 50%; transform: scaleX(var(--avance, 1));
+}
+.paso { position: relative; padding-top: 52px; }
+/* el nudo es la elipse del logo, inclinada como ella */
+.paso__nudo {
+  position: absolute; left: 0; top: 0; width: 28px; height: 19px;
+  border: 1.5px solid var(--ria); border-radius: 50%; background: var(--verde);
+  transform: rotate(-3deg);
+  transition: background-color .35s var(--curva), transform .45s var(--curva);
+}
+.metodo-scrub .paso:not(.paso--hecho) .paso__nudo { background: var(--hueso); transform: rotate(-3deg) scale(.78); }
+.paso__nombre { margin-bottom: 10px; font-size: clamp(1.5rem, 1.2rem + .8vw, 1.9rem); }
+.paso p { max-width: 32ch; color: var(--tinta-suave); }
+
+@media (max-width: 859px) {
+  .pasos { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .metodo__linea { left: 13px; right: auto; top: 9px; bottom: 0; width: 1.5px; height: auto; transform-origin: 50% 0; transform: scaleY(var(--avance, 1)); }
+  .paso { padding: 0 0 0 52px; }
+  .paso__nudo { top: 6px; }
+}
+
+/* =================== EQUIPO =================== */
+.equipo__titulo { max-width: 16ch; }
+.equipo__rejilla {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(32px, 6vw, 112px);
+  grid-template-areas: "paula nacho" "podo nacho";
+  margin-top: clamp(44px, 5vw, 76px); align-items: start;
+}
+.persona--paula { grid-area: paula; }
+/* Nacho baja un escalón: dos retratos que no son una fila de fichas */
+.persona--nacho { grid-area: nacho; margin-top: clamp(64px, 12vw, 180px); }
+.equipo__podo { grid-area: podo; }
+.persona__retrato { position: relative; width: min(100%, 380px); margin-bottom: 28px; }
+.persona--nacho .persona__retrato { width: min(100%, 340px); }
+/* el anillo, como el del hero: concéntrico y un poco por fuera */
+.persona__retrato::after {
+  content: ""; position: absolute; inset: -2.4%;
+  border: 1.5px solid color-mix(in oklab, var(--ria) 55%, transparent); border-radius: 50%;
+  pointer-events: none; transition: opacity .6s var(--curva) .5s;
+}
+.persona__ventana { aspect-ratio: 4 / 5; overflow: clip; clip-path: ellipse(50% 50% at 50% 50%); background: var(--hueso-hondo); transition: clip-path 1.15s cubic-bezier(.65, 0, .35, 1); }
+.persona__ventana picture, .persona__ventana img { width: 100%; height: 100%; }
+.persona__ventana img { object-fit: cover; }
+/* Paula: la misma foto que el hero, más cerca de la cara */
+.persona--paula .persona__ventana img { object-position: 70% 20%; transform: scale(1.35); transform-origin: 72% 24%; }
+.persona--nacho .persona__ventana img { object-position: 40% 12%; }
+.persona__nombre { font-size: clamp(1.7rem, 1.3rem + 1vw, 2.2rem); }
+.persona__cargo { margin: 6px 0 14px; font-weight: 500; font-size: .95rem; color: var(--verde-texto); }
+.persona p:not(.persona__cargo) { max-width: 44ch; color: var(--tinta-suave); }
+.equipo__podo { max-width: 46ch; padding-top: 28px; border-top: 1px solid var(--linea); }
+.equipo__podo-titulo { margin-bottom: 10px; font-size: 1.5rem; }
+.equipo__podo p { color: var(--tinta-suave); }
+.equipo__podo p + p { margin-top: 12px; }
+.equipo__podo .enlace { display: inline-block; padding: 3px 0; }
+/* entrada: la ventana se abre desde abajo, como la del hero */
+.mov-portada .persona__retrato:not(.visible) .persona__ventana { clip-path: ellipse(0% 0% at 50% 100%); }
+.mov-portada .persona__retrato:not(.visible)::after { opacity: 0; }
+
+@media (max-width: 859px) {
+  .equipo__rejilla { grid-template-columns: minmax(0, 1fr); grid-template-areas: "paula" "nacho" "podo"; gap: 64px; }
+  .persona--nacho { margin-top: 0; }
+  .persona__retrato, .persona--nacho .persona__retrato { width: min(78%, 340px); }
+  .persona--nacho .persona__retrato { margin-left: auto; }
+}
+
+/* =================== INSTALACIONES =================== */
+.instalaciones__titulo { max-width: 16ch; }
+.instalaciones__rejilla {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px);
+  margin-top: clamp(44px, 5vw, 76px); align-items: start;
+}
+.sitio { margin: 0; }
+.sitio__foto { position: relative; overflow: clip; border-radius: var(--radio); background: var(--hueso-hondo); }
+.sitio__foto picture, .sitio__foto img { width: 100%; height: 100%; }
+.sitio__foto img { object-fit: cover; transition: transform .8s var(--curva); }
+.sitio__foto:hover img { transform: scale(1.03); }
+.sitio__pie { margin-top: 12px; font-size: .9rem; line-height: 1.4; color: var(--tinta-suave); }
+
+/* el pasillo, alto y quieto al lado del recorrido (si la pantalla da para ello) */
+.sitio--pasillo .sitio__foto { aspect-ratio: 3 / 4; }
+.sitio--pasillo .sitio__foto img { object-position: 50% 60%; }
+@media (min-width: 860px) and (min-height: 640px) {
+  .sitio--pasillo { position: sticky; top: calc(var(--alto-cabecera) + 24px); width: min(100%, calc((var(--h1) * 100 - var(--alto-cabecera) - 110px) * .75)); }
+}
+.instalaciones__recorrido { display: grid; gap: clamp(40px, 5vw, 72px); }
+.instalaciones__intro { max-width: 40ch; font-size: clamp(1.0625rem, 1rem + .3vw, 1.2rem); color: var(--tinta-suave); }
+.sitio--espera .sitio__foto { aspect-ratio: 861 / 672; }
+.sitio--salas { width: 84%; margin-left: auto; }
+.sitio__par { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.sitio__par .sitio__foto { aspect-ratio: 3 / 4; }
+.sitio__par .sitio__foto:last-child { margin-top: 48px; }
+.sitio--entrada { width: 88%; }
+.sitio--entrada .sitio__foto { aspect-ratio: 4 / 3; }
+.sitio--vestuario { width: 58%; margin-left: 22%; }
+.sitio--vestuario .sitio__foto { aspect-ratio: 3 / 4; }
+.instalaciones__boton { justify-self: start; }
+.sitio--salas { --retraso: .05s; }
+.mov-portada .sitio[data-aparece]:not(.visible) { opacity: 0; transform: translateY(32px); }
+
+@media (max-width: 859px) {
+  .instalaciones__rejilla { grid-template-columns: minmax(0, 1fr); }
+  .sitio--pasillo .sitio__foto { aspect-ratio: 4 / 5; }
+  .sitio--salas, .sitio--entrada { width: 100%; }
+  .sitio__par .sitio__foto:last-child { margin-top: 28px; }
+  .sitio--vestuario { width: 72%; margin-left: auto; }
+}
+
+/* =================== CARTEL DE PILATES =================== */
+.cartel__caja {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch;
+  border-radius: var(--radio); overflow: clip; background: var(--ria); color: var(--hueso);
+}
+.cartel__texto { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; padding: clamp(36px, 5vw, 80px) clamp(24px, 5vw, 72px); }
+.cartel__titulo { font-size: clamp(1.8rem, 1rem + 3.6vw, 4.2rem); line-height: 1.08; letter-spacing: -0.025em; color: var(--hueso); text-wrap: balance; }
+.cartel__palabra { position: relative; display: inline-block; font-style: italic; padding-bottom: .08em; }
+.cartel__curva { position: absolute; left: -2%; bottom: -.08em; width: 104%; height: auto; overflow: visible; }
+.cartel__curva path { fill: none; stroke: var(--verde); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1s var(--curva) .25s; }
+.mov-portada .cartel__palabra:not(.visible) .cartel__curva path { stroke-dashoffset: 1; }
+.cartel__sub { max-width: 40ch; color: color-mix(in oklab, var(--hueso) 86%, var(--ria)); }
+.cartel__boton { background: var(--hueso); border-color: var(--hueso); color: var(--ria); }
+.cartel__boton:hover { background: var(--verde); border-color: var(--verde); color: var(--tinta); }
+.cartel__boton:focus-visible { outline-color: var(--verde); }
+.cartel__foto { position: relative; min-height: 320px; }
+.cartel__foto picture { position: absolute; inset: 0; }
+.cartel__foto picture, .cartel__foto img { width: 100%; height: 100%; }
+.cartel__foto img { object-fit: cover; object-position: 60% 50%; }
+
+@media (max-width: 859px) {
+  .cartel__caja { grid-template-columns: minmax(0, 1fr); }
+  .cartel__foto { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
+}
+
+/* =================== CONFIANZA =================== */
+.confianza__titulo { max-width: 16ch; }
+.confianza__rejilla {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(36px, 6vw, 112px);
+  margin-top: clamp(44px, 5vw, 76px); align-items: start;
+}
+/* el sello: el número de registro dentro de la elipse del logo */
+.sello {
+  position: relative; display: grid; place-content: center; justify-items: center; gap: 4px;
+  width: min(100%, 420px); aspect-ratio: 8 / 5; padding: 0 8%;
+  text-align: center;
+}
+.sello::before {
+  content: ""; position: absolute; inset: 0;
+  border: 1.5px solid var(--ria); border-radius: 50%; transform: rotate(-3deg);
+}
+.sello::after {
+  content: ""; position: absolute; inset: 10px;
+  border: 1px solid color-mix(in oklab, var(--ria) 28%, transparent); border-radius: 50%; transform: rotate(-3deg);
+}
+.sello__antes { font-weight: 500; font-size: .9rem; color: var(--tinta-suave); }
+.sello__numero { font: 400 clamp(2rem, 1.4rem + 2.2vw, 3.3rem)/1.05 var(--f-titulo); letter-spacing: -0.01em; color: var(--ria); white-space: nowrap; font-variant-numeric: lining-nums; }
+.confianza__que { max-width: 40ch; margin-top: 28px; color: var(--tinta-suave); }
+.garantia { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px 32px; padding: 26px 0; border-top: 1px solid var(--linea); }
+.garantia__nombre { font-size: clamp(1.35rem, 1.15rem + .6vw, 1.7rem); }
+.garantia p { color: var(--tinta-suave); }
+
+/* reseñas: solo cuando haya (ver el comentario del HTML) */
+.resenas:not([hidden]) { display: grid; gap: 28px; margin-top: clamp(56px, 7vw, 96px); }
+.resenas__titulo { font-size: clamp(1.5rem, 1.2rem + .8vw, 1.9rem); }
+.resenas__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px clamp(24px, 3vw, 48px); }
+.resena { padding-top: 22px; border-top: 1px solid var(--linea); }
+.resena__texto { margin: 0 0 14px; font: italic 400 1.2rem/1.4 var(--f-titulo); color: var(--ria); }
+.resena__autor { font-size: .9rem; color: var(--tinta-suave); }
+
+@media (max-width: 859px) {
+  .confianza__rejilla { grid-template-columns: minmax(0, 1fr); }
+  .garantia { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* =================== CITA (CONTACTO) =================== */
+.cita__rejilla { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(36px, 5vw, 88px); align-items: stretch; }
+.cita__intro { max-width: 40ch; margin: 18px 0 28px; color: var(--tinta-suave); }
+.cita__acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+.cita__lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(24px, 3vw, 40px); margin: clamp(40px, 5vw, 56px) 0 0; padding-top: 32px; border-top: 1px solid var(--linea); }
+.cita__dato dt { margin-bottom: 8px; font: 600 .8125rem/1.3 var(--f-texto); letter-spacing: .04em; text-transform: uppercase; color: var(--ria); }
+.cita__dato dd { margin: 0; color: var(--tinta-suave); }
+.cita__dato dd + dd { margin-top: 6px; }
+.cita__dato .enlace { display: inline-block; padding: 3px 0; }
+.cita__mapa { min-height: 420px; }
+
+@media (max-width: 859px) {
+  .cita__rejilla { grid-template-columns: minmax(0, 1fr); }
+  .cita__mapa { min-height: 320px; }
+}
+@media (max-width: 559px) {
+  .cita__lista { grid-template-columns: minmax(0, 1fr); }
+}

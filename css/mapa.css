@@ -1,0 +1,24 @@
+/* Mapa de Google al pulsar (pieza común: portada y contacto/). Contrato en js/mapa.js.
+   Antes de pulsar es una caja tranquila con la elipse del logo, el botón y el aviso de
+   cookies; al pulsar, el iframe la ocupa entera. Usa los tokens de base.css. */
+.mapa-google {
+  position: relative; isolation: isolate;
+  display: grid; place-content: center; justify-items: center; gap: 16px;
+  /* alto fijo y no aspect-ratio: con min-height, aspect-ratio le da un ancho mínimo y desborda */
+  min-height: 320px;
+  padding: 32px 24px;
+  border-radius: var(--radio, 24px); overflow: clip;
+  background: var(--hueso-hondo);
+  text-align: center;
+}
+/* la elipse del logo, inclinada como él: solo dibujo, detrás del botón */
+.mapa-google::before {
+  content: ""; position: absolute; z-index: -1; inset: 16% 12%;
+  border: 1.5px solid color-mix(in oklab, var(--ria) 24%, transparent); border-radius: 50%;
+  transform: rotate(-3deg);
+}
+.mapa-google__aviso { max-width: 36ch; font-size: .875rem; line-height: 1.45; color: var(--tinta-suave); }
+.mapa-google__aviso a { display: inline-block; padding: 2px 0; color: var(--ria-medio); text-decoration: underline; text-underline-offset: .2em; }
+.mapa-google__aviso a:hover { color: var(--ria); }
+.mapa-google iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.mapa-google--cargado::before, .mapa-google--cargado > :not(iframe) { display: none; }

@@ -1,0 +1,167 @@
+[
+ {
+  "nombre": "paula-tratando",
+  "ancho": 1200,
+  "alto": 1600,
+  "anchos": [
+   480,
+   800,
+   1200
+  ]
+ },
+ {
+  "nombre": "nacho",
+  "ancho": 1500,
+  "alto": 2000,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1500
+  ]
+ },
+ {
+  "nombre": "sala-camilla",
+  "ancho": 1538,
+  "alto": 2048,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1538
+  ]
+ },
+ {
+  "nombre": "sala-camilla-2",
+  "ancho": 721,
+  "alto": 960,
+  "anchos": [
+   480,
+   721
+  ]
+ },
+ {
+  "nombre": "sala-camilla-3",
+  "ancho": 721,
+  "alto": 960,
+  "anchos": [
+   480,
+   721
+  ]
+ },
+ {
+  "nombre": "pasillo",
+  "ancho": 1527,
+  "alto": 2048,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1527
+  ]
+ },
+ {
+  "nombre": "vestuario",
+  "ancho": 1538,
+  "alto": 2048,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1538
+  ]
+ },
+ {
+  "nombre": "sala-pilates",
+  "ancho": 1600,
+  "alto": 1202,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ {
+  "nombre": "material-pilates",
+  "ancho": 1272,
+  "alto": 2048,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1272
+  ]
+ },
+ {
+  "nombre": "aseo",
+  "ancho": 1452,
+  "alto": 1895,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1452
+  ]
+ },
+ {
+  "nombre": "espera",
+  "ancho": 861,
+  "alto": 672,
+  "anchos": [
+   480,
+   800,
+   861
+  ]
+ },
+ {
+  "nombre": "espera-2",
+  "ancho": 721,
+  "alto": 960,
+  "anchos": [
+   480,
+   721
+  ]
+ },
+ {
+  "nombre": "entrada",
+  "ancho": 960,
+  "alto": 721,
+  "anchos": [
+   480,
+   800,
+   960
+  ]
+ },
+ {
+  "nombre": "recepcion",
+  "ancho": 640,
+  "alto": 864,
+  "anchos": [
+   480,
+   640
+  ]
+ },
+ {
+  "nombre": "sala-vacia",
+  "ancho": 1538,
+  "alto": 2048,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1538
+  ]
+ },
+ {
+  "nombre": "sala-vacia-2",
+  "ancho": 1538,
+  "alto": 2048,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1538
+  ]
+ }
+]

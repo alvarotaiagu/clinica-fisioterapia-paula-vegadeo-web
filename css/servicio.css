@@ -1,0 +1,131 @@
+/* Páginas de servicio: Fisioterapia, Podología y Pilates.
+   Usa la cabecera de css/interior.css. Cada tratamiento es una .tecnica con su id (las anclas
+   del índice «¿Dónde lo notas?» de la portada). */
+
+/* =================== Salto a un tratamiento =================== */
+.salto__lista { display: flex; flex-wrap: wrap; gap: 8px; }
+.salto__lista a {
+  display: inline-flex; align-items: center; min-height: 38px; padding: 0 15px;
+  border: 1.5px solid var(--linea); border-radius: 999px;
+  font-size: .9rem; font-weight: 500; color: var(--tinta); text-decoration: none;
+  transition: background-color .2s, border-color .2s;
+}
+.salto__lista a:hover { border-color: var(--ria-medio); }
+.salto__lista a:focus-visible { border-radius: 50%; }
+.salto { margin-bottom: clamp(48px, 6vw, 88px); }
+
+/* =================== Grupos de tratamientos =================== */
+.grupo { padding-top: clamp(72px, 9vw, 128px); }
+/* la primera sección va pegada a la cabecera: su hueco ya lo da la cabecera */
+.grupo--primero { padding-top: clamp(40px, 6vw, 88px); }
+.grupo__rejilla { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
+.grupo__titulo { font-size: clamp(1.9rem, 1.3rem + 1.9vw, 3rem); line-height: 1.08; }
+.grupo__titulo em { font-style: italic; color: var(--ria-medio); }
+.grupo__intro { max-width: 34ch; margin-top: 16px; color: var(--tinta-suave); }
+@media (min-width: 980px) {
+  .grupo__cabeza { position: sticky; top: calc(var(--alto-cabecera) + 24px); }
+}
+
+/* =================== Un tratamiento =================== */
+.tecnica {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 clamp(20px, 2.4vw, 32px);
+  padding: 36px 0 40px; border-top: 1px solid var(--linea);
+  scroll-margin-top: calc(var(--alto-cabecera) + 24px);
+}
+.tecnica__ilu { width: 64px; height: 64px; color: var(--ria-medio); }
+.tecnica__ilu svg { width: 100%; height: 100%; }
+.tecnica--verde .tecnica__ilu { color: var(--verde-texto); }
+.tecnica__nombre { margin-bottom: 14px; font-size: clamp(1.55rem, 1.25rem + .9vw, 2.05rem); line-height: 1.12; }
+.tecnica__cuerpo p { max-width: 62ch; color: var(--tinta-suave); }
+.tecnica__cuerpo p + p { margin-top: 12px; }
+.tecnica__cuerpo strong { font-weight: 600; color: var(--ria); }
+.tecnica__cuerpo .enlace { white-space: normal; }
+/* Al llegar desde la portada, el nombre se subraya con el verde del logo */
+.tecnica:target .tecnica__nombre { text-decoration: underline; text-decoration-color: var(--verde); text-decoration-thickness: 3px; text-underline-offset: .18em; }
+
+/* =================== Panel (aparatos): 5 técnicas y una foto, seis celdas =================== */
+.panel { padding: clamp(28px, 4vw, 56px); background: var(--hueso-hondo); border-radius: var(--radio); }
+.panel__cabeza { max-width: 52ch; margin-bottom: clamp(24px, 3vw, 40px); }
+.panel__rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 64px); }
+.panel .tecnica { grid-template-columns: minmax(0, 1fr); gap: 16px 0; border-top-color: color-mix(in oklab, var(--ria) 22%, transparent); }
+.panel .tecnica__ilu { width: 56px; height: 56px; }
+.panel .tecnica__cuerpo p { color: var(--tinta-suave); }
+.panel__foto { position: relative; align-self: stretch; min-height: 300px; margin: 36px 0 40px; border-radius: var(--radio); overflow: clip; background: var(--hueso); }
+.panel__foto picture { position: absolute; inset: 0; }
+.panel__foto picture, .panel__foto img { width: 100%; height: 100%; }
+.panel__foto img { object-fit: cover; object-position: 50% 70%; }
+
+/* =================== Más en la clínica =================== */
+.vecinas { padding-top: clamp(72px, 9vw, 128px); }
+.vecinas__titulo { font-size: clamp(1.9rem, 1.3rem + 1.9vw, 3rem); margin-bottom: clamp(24px, 3vw, 40px); }
+.vecinas__lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 64px); }
+.vecina { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 28px 0 32px; border-top: 1px solid var(--linea); }
+.vecina__nombre { font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.4rem); }
+.vecina__enlace { color: inherit; text-decoration: none; }
+.vecina__enlace::after { content: ""; position: absolute; inset: 0; }
+.vecina__enlace:focus-visible { outline: none; }
+.vecina:has(.vecina__enlace:focus-visible) { outline: 2px solid var(--ria-medio); outline-offset: 4px; }
+.vecina p { max-width: 42ch; color: var(--tinta-suave); }
+.vecina__ir { display: inline-flex; align-items: center; gap: 12px; font-weight: 500; font-size: .95rem; color: var(--ria-medio); }
+.vecina__ir::after { content: ""; width: 34px; height: 1.5px; background: currentColor; transition: width .4s var(--curva); }
+.vecina:hover .vecina__ir::after { width: 54px; }
+
+/* =================== Pedir cita =================== */
+.cita { padding-top: clamp(72px, 9vw, 128px); }
+.cita__panel { position: relative; overflow: clip; padding: clamp(36px, 6vw, 80px) clamp(28px, 6vw, 80px); background: var(--ria); color: var(--hueso); border-radius: var(--radio); }
+/* la elipse del logo, asomando por la derecha */
+.cita__panel::after { content: ""; position: absolute; right: -9%; top: 50%; width: min(46%, 420px); aspect-ratio: 4 / 5; transform: translateY(-50%) rotate(-3deg); border: 1.5px solid color-mix(in oklab, var(--hueso) 16%, transparent); border-radius: 50%; pointer-events: none; }
+.cita__titulo { position: relative; max-width: 16ch; color: var(--hueso); font-size: clamp(2.1rem, 1.3rem + 2.8vw, 3.8rem); line-height: 1.05; }
+.cita__titulo em { font-style: italic; color: var(--verde); }
+.cita__texto { position: relative; max-width: 46ch; margin-top: 20px; font-size: 1.0625rem; color: color-mix(in oklab, var(--hueso) 88%, var(--ria)); }
+.cita__texto .enlace { color: var(--hueso); }
+.cita__texto .enlace:hover { color: var(--verde); }
+.cita__acciones { position: relative; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.cita .boton--lleno { background: var(--hueso); border-color: var(--hueso); color: var(--ria); }
+.cita .boton--lleno:hover { background: var(--verde); border-color: var(--verde); color: var(--tinta); }
+.cita .boton--linea { border-color: var(--hueso); color: var(--hueso); }
+.cita .boton--linea:hover { background: color-mix(in oklab, var(--hueso) 12%, transparent); }
+.cita .boton:focus-visible { outline-color: var(--hueso); }
+
+/* =================== Pilates =================== */
+.filas { border-bottom: 1px solid var(--linea); }
+.fila { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 12px clamp(32px, 5vw, 88px); padding: 36px 0 40px; border-top: 1px solid var(--linea); }
+.fila__termino { font-size: clamp(1.55rem, 1.25rem + .9vw, 2.05rem); line-height: 1.12; }
+.fila p { max-width: 62ch; color: var(--tinta-suave); }
+.fila p + p { margin-top: 12px; }
+
+.clases { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 88px); align-items: start; }
+.clases__nota { max-width: 36ch; margin-top: 20px; color: var(--tinta-suave); }
+.clase { display: grid; gap: 10px; padding: 28px 0 32px; border-top: 1px solid var(--linea); }
+.clase:first-child { border-top: 0; padding-top: 0; }
+.clase__dias { font: 500 1rem/1.3 var(--f-texto); color: var(--verde-texto); }
+.clase__hora { font: 400 clamp(2.4rem, 1.6rem + 3.2vw, 4.4rem)/1.2 var(--f-titulo); letter-spacing: -0.02em; color: var(--ria); font-variant-numeric: lining-nums; }
+
+.material { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 5vw, 88px); align-items: center; }
+.material__foto { margin: 0; justify-self: start; width: min(100%, 360px); border-radius: var(--radio); overflow: clip; background: var(--hueso-hondo); aspect-ratio: 4 / 5; }
+.material__foto picture, .material__foto img { width: 100%; height: 100%; }
+.material__foto img { object-fit: cover; object-position: 50% 30%; }
+.grupo__titulo--suelto { margin-bottom: clamp(28px, 4vw, 48px); }
+.material__texto .grupo__titulo { margin-bottom: 20px; }
+.material__texto p { max-width: 54ch; color: var(--tinta-suave); }
+.material__texto p + p { margin-top: 14px; }
+
+/* =================== Pantallas pequeñas =================== */
+@media (max-width: 979px) {
+  .grupo__rejilla, .clases, .material { grid-template-columns: minmax(0, 1fr); }
+  .grupo__intro { max-width: 50ch; }
+  .fila { grid-template-columns: minmax(0, 1fr); }
+  .material__foto { width: min(70%, 320px); }
+}
+@media (max-width: 759px) {
+  .panel__rejilla, .vecinas__lista { grid-template-columns: minmax(0, 1fr); }
+  .panel__foto { min-height: 0; aspect-ratio: 4 / 3; margin: 28px 0 0; order: 99; }
+}
+@media (max-width: 559px) {
+  .tecnica { grid-template-columns: minmax(0, 1fr); gap: 16px 0; }
+  .tecnica__ilu, .panel .tecnica__ilu { width: 52px; height: 52px; }
+  .cita__panel::after { right: -30%; width: 70%; opacity: .6; }
+}
+
+/* Nota bajo el salto (aviso de que es orientativo) */
+.salto__nota { max-width: 62ch; margin-top: 20px; font-size: .9rem; color: var(--tinta-suave); }

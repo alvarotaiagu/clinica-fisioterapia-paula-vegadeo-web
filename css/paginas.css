@@ -1,0 +1,204 @@
+/* Páginas de la clínica, contacto, legales y 404.
+   La cabecera de cada página (.pagina-cabeza) es de interior.css; el mapa al pulsar
+   (.mapa-google), de mapa.css. Aquí: textos legales (.legal, .prosa, .ficha), equipo,
+   recorrido de fotos, garantías, contacto y la 404. */
+
+/* =================== TEXTOS LEGALES =================== */
+.legal {
+  display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  align-items: start; gap: clamp(32px, 6vw, 96px);
+  padding-top: clamp(32px, 5vw, 64px);
+}
+/* el índice acompaña al leer (html usa overflow-x: clip, que no rompe sticky) */
+.legal__indice { position: sticky; top: calc(var(--alto-cabecera) + 24px); }
+.legal__indice-titulo { margin-bottom: 14px; font: 600 .8125rem/1.3 var(--f-texto); letter-spacing: .04em; text-transform: uppercase; color: var(--ria); }
+.legal__indice ol { margin: 0; padding: 0; list-style: none; border-left: 1.5px solid var(--linea); }
+.legal__indice a { display: block; padding: 7px 0 7px 18px; margin-left: -1.5px; border-left: 1.5px solid transparent; font-size: .95rem; line-height: 1.35; color: var(--tinta-suave); text-decoration: none; transition: color .2s, border-color .2s; }
+.legal__indice a:hover { color: var(--ria); border-left-color: var(--verde); }
+
+.prosa { max-width: 68ch; }
+.prosa section { scroll-margin-top: calc(var(--alto-cabecera) + 24px); }
+.prosa section + section { margin-top: clamp(44px, 5vw, 64px); }
+.prosa h2 { margin-bottom: 16px; font-size: clamp(1.6rem, 1.25rem + 1.1vw, 2.15rem); line-height: 1.12; }
+.prosa p + p, .prosa p + ul, .prosa ul + p, .prosa p + .ficha, .prosa .ficha + p { margin-top: 1em; }
+.prosa ul { padding-left: 1.2em; list-style: disc; }
+.prosa li + li { margin-top: .7em; }
+.prosa li::marker { color: var(--verde-texto); }
+.prosa strong { font-weight: 600; color: var(--tinta); }
+.prosa code { padding: .08em .35em; border-radius: 6px; background: var(--hueso-hondo); font: .88em/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; overflow-wrap: anywhere; }
+.prosa__aviso { padding: clamp(22px, 3vw, 32px); border-radius: var(--radio); background: var(--hueso-hondo); }
+.prosa__aviso h2 { font-size: clamp(1.35rem, 1.15rem + .6vw, 1.6rem); }
+.prosa__accion { margin: 20px 0 4px; }
+.prosa .prosa__fecha { margin-top: 2em; font-size: .9rem; color: var(--tinta-suave); }
+
+/* Ficha de datos (titular, responsable, la anotación del navegador) */
+.ficha { margin: 0; padding: clamp(18px, 2.5vw, 26px) clamp(20px, 3vw, 30px); border-radius: var(--radio); background: var(--hueso-hondo); }
+.ficha > div { display: grid; grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr); gap: 2px 24px; padding: 8px 0; }
+.ficha dt { font-weight: 600; font-size: .95rem; color: var(--ria); }
+.ficha dd { margin: 0; }
+.ficha code { background: var(--hueso); }
+
+/* Lo que falta de la clínica: visible a propósito, para que no se escape sin rellenar */
+.pendiente {
+  display: inline-block; padding: .05em .45em; border-radius: 6px;
+  outline: 1.5px dashed var(--verde-texto); outline-offset: 1px;
+  background: color-mix(in oklab, var(--verde) 16%, var(--blanco));
+  color: var(--tinta); font: 500 .9em/1.45 ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+@media (max-width: 859px) {
+  .legal { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .legal__indice { position: static; padding: 20px 24px; border-radius: var(--radio); background: var(--hueso-hondo); }
+  .legal__indice ol { border-left: 0; }
+  .legal__indice a { padding: 6px 0; margin-left: 0; border-left: 0; }
+}
+@media (max-width: 559px) {
+  .ficha > div { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* =================== LA CLÍNICA =================== */
+/* Equipo: dos retratos en elipse (la del logo), el segundo un poco más abajo */
+.equipo { padding-top: clamp(56px, 7vw, 104px); }
+.equipo__titulo { margin-bottom: clamp(36px, 5vw, 64px); }
+.equipo__lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 7vw, 112px); }
+.persona:nth-child(2) { margin-top: clamp(0px, 9vw, 128px); }
+.persona__retrato {
+  width: min(100% - 22px, 300px); aspect-ratio: 4 / 5;
+  border-radius: 50%; overflow: clip; background: var(--hueso-hondo);
+  /* anillo fino separado de la foto, como el del hero */
+  box-shadow: 0 0 0 9px var(--hueso), 0 0 0 10.5px var(--ria);
+  margin: 11px;
+}
+.persona__retrato picture, .persona__retrato img { width: 100%; height: 100%; }
+.persona__retrato img { object-fit: cover; }
+.persona:nth-child(1) .persona__retrato img { object-position: 58% 42%; }
+.persona:nth-child(2) .persona__retrato img { object-position: 50% 28%; }
+.persona__texto { max-width: 40ch; margin-top: 32px; }
+.persona__nombre { font-size: clamp(1.65rem, 1.25rem + 1.1vw, 2.2rem); }
+.persona__papel { margin: 6px 0 16px; font-weight: 500; color: var(--verde-texto); }
+.persona__formacion { margin-top: 10px; color: var(--tinta-suave); }
+.equipo__nota { max-width: 46ch; margin-top: clamp(44px, 5vw, 72px); padding-left: 20px; border-left: 2px solid var(--verde); font-size: 1.0625rem; color: var(--tinta-suave); }
+
+@media (max-width: 699px) {
+  .equipo__lista { grid-template-columns: minmax(0, 1fr); }
+  .persona:nth-child(2) { margin-top: 0; }
+  .persona__retrato { width: min(68%, 260px); }
+}
+
+/* Recorrido por dentro: filas de alto igual, anchos distintos (rejilla de 12) */
+.recorrido { padding-top: clamp(80px, 9vw, 136px); }
+.recorrido__titulo { margin-bottom: clamp(32px, 4vw, 56px); }
+.recorrido__fotos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(28px, 3vw, 40px) clamp(14px, 1.8vw, 24px); }
+.recorrido__foto--7 { grid-column: span 7; }
+.recorrido__foto--5 { grid-column: span 5; }
+.recorrido__foto--4 { grid-column: span 4; }
+.recorrido__foto--3 { grid-column: span 3; }
+.recorrido__foto figure { margin: 0; }
+.recorrido__foto picture { display: block; height: clamp(240px, 30vw, 440px); border-radius: var(--radio); overflow: clip; background: var(--hueso-hondo); }
+.recorrido__foto img { width: 100%; height: 100%; object-fit: cover; }
+.recorrido__foto figcaption { margin-top: 12px; font-size: .9375rem; line-height: 1.4; color: var(--tinta-suave); }
+
+@media (max-width: 979px) {
+  .recorrido__fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recorrido__foto--7, .recorrido__foto--5, .recorrido__foto--4, .recorrido__foto--3 { grid-column: span 1; }
+  .recorrido__foto:first-child { grid-column: span 2; }
+  .recorrido__foto picture { height: clamp(200px, 40vw, 360px); }
+}
+@media (max-width: 419px) {
+  .recorrido__fotos { grid-template-columns: minmax(0, 1fr); }
+  .recorrido__foto:first-child { grid-column: auto; }
+  .recorrido__foto picture { height: auto; aspect-ratio: 4 / 3; }
+}
+
+/* Garantías: el número de registro como dato, en el verde del logo sobre el ría */
+.garantias { padding-top: clamp(80px, 9vw, 136px); }
+.garantias__bloque {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  grid-template-areas: "titulo registro" "texto lista";
+  gap: clamp(28px, 4vw, 48px) clamp(32px, 6vw, 96px);
+  padding: clamp(32px, 5.5vw, 80px);
+  border-radius: var(--radio); background: var(--ria); color: var(--hueso);
+}
+.garantias__titulo { grid-area: titulo; max-width: 16ch; font-size: clamp(1.9rem, 1.3rem + 1.9vw, 3.1rem); line-height: 1.08; color: var(--hueso); }
+.garantias__registro { grid-area: registro; align-self: end; font: 400 clamp(2.3rem, 1.4rem + 3vw, 4.4rem)/1 var(--f-titulo); letter-spacing: -0.02em; color: var(--verde); white-space: nowrap; }
+.garantias__etiqueta { display: block; margin-bottom: 12px; font: 500 .9375rem/1.3 var(--f-texto); letter-spacing: .01em; color: var(--hueso); }
+.garantias__texto { grid-area: texto; max-width: 46ch; }
+.garantias__lista { grid-area: lista; align-self: start; }
+.garantias__lista li { position: relative; padding-left: 30px; }
+.garantias__lista li + li { margin-top: 12px; }
+/* viñeta: la elipse del logo, inclinada como ella */
+.garantias__lista li::before { content: ""; position: absolute; left: 0; top: .42em; width: 16px; height: 10px; border: 1.5px solid var(--verde); border-radius: 50%; transform: rotate(-3deg); }
+
+@media (max-width: 859px) {
+  .garantias__bloque { grid-template-columns: minmax(0, 1fr); grid-template-areas: "titulo" "registro" "texto" "lista"; }
+}
+
+/* Cierre: pedir cita o ir a contacto */
+.cierre { padding-top: clamp(80px, 9vw, 136px); }
+.cierre__texto { margin: 18px 0 28px; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); color: var(--tinta-suave); }
+.cierre__acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* =================== CONTACTO =================== */
+.contacto {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: start; gap: clamp(40px, 6vw, 96px);
+  padding-top: clamp(32px, 5vw, 64px);
+}
+.contacto__etiqueta { font: 500 1rem/1.4 var(--f-texto); color: var(--ria-medio); }
+.contacto__telefono {
+  display: inline-block; margin: 8px 0 28px;
+  font: 400 clamp(2.1rem, 1rem + 5.2vw, 5.6rem)/1.02 var(--f-titulo); letter-spacing: -0.025em;
+  color: var(--ria); text-decoration: none; white-space: nowrap;
+  text-decoration-color: var(--verde); text-decoration-thickness: 3px; text-underline-offset: .14em;
+}
+.contacto__telefono:hover { text-decoration-line: underline; }
+.contacto__acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: clamp(40px, 5vw, 56px); }
+.contacto__correo { margin-top: 6px; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); }
+.contacto__correo a { display: inline-block; padding: 3px 0; }
+
+.contacto__datos { display: grid; gap: 28px; margin: 0; padding: clamp(28px, 4vw, 48px); border-radius: var(--radio); background: var(--hueso-hondo); }
+.contacto__datos dt { margin-bottom: 8px; font: 600 .8125rem/1.3 var(--f-texto); letter-spacing: .04em; text-transform: uppercase; color: var(--ria); }
+.contacto__datos dd { margin: 0; }
+.contacto__datos dd + dd { margin-top: 6px; }
+.contacto__datos a { display: inline-block; padding: 3px 0; }
+
+.ubicacion { padding-top: clamp(80px, 9vw, 128px); }
+.ubicacion__titulo { margin-bottom: clamp(28px, 4vw, 44px); }
+/* a todo el ancho: más alto que los 320 px de mapa.css, sin aspect-ratio (desborda con min-height) */
+.ubicacion .mapa-google { min-height: clamp(320px, 38vw, 520px); }
+
+@media (max-width: 859px) {
+  .contacto { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* =================== 404 =================== */
+.perdida {
+  display: grid; grid-template-columns: auto minmax(0, 1fr);
+  align-items: center; gap: clamp(32px, 6vw, 96px);
+  padding: clamp(40px, 7vw, 112px) 0 clamp(16px, 3vw, 40px);
+}
+/* el número dentro de la elipse del logo, inclinada como ella */
+.perdida__elipse {
+  display: grid; place-items: center;
+  width: clamp(150px, 22vw, 300px); aspect-ratio: 4 / 5;
+  border: 1.5px solid var(--ria); border-radius: 50%; transform: rotate(-3deg);
+  font: italic 400 clamp(2.8rem, 1.8rem + 3vw, 5rem)/1 var(--f-titulo); color: var(--ria-medio);
+}
+.perdida__titulo { max-width: 14ch; }
+.perdida__entrada { max-width: 44ch; margin: 24px 0 28px; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); line-height: 1.55; color: var(--tinta-suave); }
+.perdida__enlaces { display: flex; flex-wrap: wrap; gap: 10px; }
+.perdida__enlaces a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
+  border: 1.5px solid var(--linea); border-radius: 999px;
+  font-weight: 500; color: var(--ria); text-decoration: none;
+  transition: border-color .2s, background-color .2s;
+}
+.perdida__enlaces a:hover { border-color: var(--ria); background: color-mix(in oklab, var(--ria) 6%, transparent); }
+.perdida__enlaces li:first-child a { border-color: var(--ria); background: var(--ria); color: var(--hueso); }
+.perdida__enlaces li:first-child a:hover { border-color: var(--ria-medio); background: var(--ria-medio); }
+.perdida__enlaces a:focus-visible { border-radius: 999px; }
+
+@media (max-width: 699px) {
+  .perdida { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .perdida__elipse { width: 120px; }
+}
